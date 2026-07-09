@@ -1,0 +1,12 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; 移除 PowerShell Admin 右键菜单项
+; 双击导入此文件即可
+; ============================================================
+
+[-HKEY_CLASSES_ROOT\Directory\shell\PowershellAdmin]
+
+[-HKEY_CLASSES_ROOT\Directory\Background\shell\PowershellAdmin]
+
+[-HKEY_CLASSES_ROOT\Drive\shell\PowershellAdmin]

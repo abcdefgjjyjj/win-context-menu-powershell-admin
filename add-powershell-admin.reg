@@ -1,0 +1,36 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; 文件夹右键菜单（Shift+右键）— 以管理员身份打开 PowerShell
+; 双击导入此文件即可生效
+; ============================================================
+
+; --- 右键点击文件夹 ---
+[HKEY_CLASSES_ROOT\Directory\shell\PowershellAdmin]
+@="Open PowerShell here as Administrator"
+"Extended"=""
+"HasLUAShield"=""
+"Icon"="powershell.exe"
+
+[HKEY_CLASSES_ROOT\Directory\shell\PowershellAdmin\command]
+@="powershell.exe -WindowStyle Hidden -Command \"Start-Process powershell -Verb RunAs -ArgumentList '-NoExit', '-Command', 'Set-Location -LiteralPath \\\"%V\\\"'\""
+
+; --- 右键点击文件夹空白处 ---
+[HKEY_CLASSES_ROOT\Directory\Background\shell\PowershellAdmin]
+@="Open PowerShell here as Administrator"
+"Extended"=""
+"HasLUAShield"=""
+"Icon"="powershell.exe"
+
+[HKEY_CLASSES_ROOT\Directory\Background\shell\PowershellAdmin\command]
+@="powershell.exe -WindowStyle Hidden -Command \"Start-Process powershell -Verb RunAs -ArgumentList '-NoExit', '-Command', 'Set-Location -LiteralPath \\\"%V\\\"'\""
+
+; --- 右键点击驱动器 ---
+[HKEY_CLASSES_ROOT\Drive\shell\PowershellAdmin]
+@="Open PowerShell here as Administrator"
+"Extended"=""
+"HasLUAShield"=""
+"Icon"="powershell.exe"
+
+[HKEY_CLASSES_ROOT\Drive\shell\PowershellAdmin\command]
+@="powershell.exe -WindowStyle Hidden -Command \"Start-Process powershell -Verb RunAs -ArgumentList '-NoExit', '-Command', 'Set-Location -LiteralPath \\\"%V\\\"'\""
